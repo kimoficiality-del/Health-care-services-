@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Information about a platform member.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["warrior", "caregiver", "doctor", "volunteer", "admin"] },
+        "bio": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "location": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role"]
+    },
+    "Story": {
+      "title": "Warrior Story",
+      "description": "A testimony or experience shared by a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "likes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "title", "content", "createdAt"]
+    },
+    "BlogPost": {
+      "title": "Health Tip/News",
+      "description": "Educational articles and news.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string", "enum": ["health", "awareness", "nutrition", "crisis-management"] },
+        "authorId": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "category", "createdAt"]
+    },
+    "CommunityPost": {
+      "title": "Forum Post",
+      "description": "A discussion post in the community forum.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "topic": { "type": "string" },
+        "content": { "type": "string" },
+        "repliesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "topic", "content", "createdAt"]
+    },
+    "WellnessLog": {
+      "title": "Personal Health Entry",
+      "description": "Personal tracking for mood and pain.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["pain", "mood", "hydration"] },
+        "level": { "type": "integer" },
+        "note": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "timestamp"]
+    },
+    "Reminder": {
+      "title": "Health Reminder",
+      "description": "Medication or appointment reminders.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string", "enum": ["medication", "hydration", "appointment", "checkup"] },
+        "time": { "type": "string" },
+        "days": { "type": "array", "items": { "type": "string" } },
+        "active": { "type": "boolean" }
+      },
+      "required": ["userId", "title", "type", "time", "active"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Public and private user profiles."
+    },
+    "stories/{storyId}": {
+      "schema": "Story",
+      "description": "Sharing experiences for awareness."
+    },
+    "blogPosts/{postId}": {
+      "schema": "BlogPost",
+      "description": "Official educational content."
+    },
+    "communityPosts/{postId}": {
+      "schema": "CommunityPost",
+      "description": "Forum discussions."
+    },
+    "wellnessLogs/{logId}": {
+      "schema": "WellnessLog",
+      "description": "Private health tracking logs."
+    },
+    "reminders/{reminderId}": {
+      "schema": "Reminder",
+      "description": "Personalized health reminders."
+    }
+  }
+}

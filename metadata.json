@@ -1,0 +1,6 @@
+{
+  "name": "Sickle Cell Warrior Hub",
+  "description": "A comprehensive platform for sickle cell disease awareness, education, and community support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
